@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+/* InsightDeck design system — see DESIGN.md */
+@theme {
+  /* --color-ink: #ccffff; */
+  --color-ink: #0f172a;
+  --color-ink-soft: #1e293b;
+  --color-ink-line: #334155;
+  --color-mist: #94a3b8;
+  --color-cloud: #f8fafc;
+  --color-surface: #ffffff;
+  --color-primary: #0d9488;
+  --color-primary-deep: #0f766e;
+  --color-primary-soft: #ccfbf1;
+  --color-secondary: #9333ea;
+  --color-secondary-deep: #7e22ce;
+  --color-secondary-soft: #f3e8ff;
+  --color-tertiary: #ec4899;
+  --color-tertiary-soft: #fce7f3;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+
+  --font-sans: var(--font-anuphan), "Anuphan", "Helvetica Neue", system-ui,
+    sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-ink);
+  color: var(--color-cloud);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.zh {
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC",
+    "Microsoft YaHei", serif;
+}
+
+/* glass panels */
+.glass-dark {
+  background: rgb(255 255 255 / 0.055);
+  border: 1px solid rgb(255 255 255 / 0.1);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+.glass-light {
+  background: rgb(255 255 255 / 0.72);
+  border: 1px solid rgb(15 23 42 / 0.07);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+}
+
+/* placeholder marker — ข้อมูลรอยืนยันจาก scaffold */
+.pending {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  border: 1px dashed currentColor;
+  border-radius: 9999px;
+  padding: 0.125rem 0.625rem;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
+
+/* hero floating chips */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-14px) rotate(var(--tilt, 0deg));
+  }
+}
+
+.floaty {
+  animation: floaty 7s ease-in-out infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+
+.pulse-ring::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-primary);
+  animation: pulse-ring 2.4s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floaty,
+  .pulse-ring::after {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
